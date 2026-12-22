@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 1
+
+-- Создание таблиц
+DROP TABLE IF EXISTS books CASCADE;
+DROP TABLE IF EXISTS authors CASCADE;
+
+CREATE TABLE authors (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE books (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    author_id INTEGER NOT NULL REFERENCES authors(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO authors (id, name) VALUES
+(1, 'Пушкин'),
+(2, 'Гоголь');
+
+INSERT INTO books (id, title, author_id) VALUES
+(1, 'Капитанская дочка', 1),
+(2, 'Мёртвые души', 2),
+(3, 'Дубровский', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.title, p.name AS authors_name
+FROM books AS c
+INNER JOIN authors AS p ON c.author_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице authors — 2 записи, в таблице books — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

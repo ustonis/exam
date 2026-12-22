@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 14
+
+-- Создание таблиц
+DROP TABLE IF EXISTS orders CASCADE;
+DROP TABLE IF EXISTS customers CASCADE;
+
+CREATE TABLE customers (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY,
+    code TEXT NOT NULL,
+    customer_id INTEGER NOT NULL REFERENCES customers(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO customers (id, name) VALUES
+(1, 'Иван'),
+(2, 'Мария');
+
+INSERT INTO orders (id, code, customer_id) VALUES
+(1, 'A01', 1),
+(2, 'B01', 2),
+(3, 'A02', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.code, p.name AS customers_name
+FROM orders AS c
+INNER JOIN customers AS p ON c.customer_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице customers — 2 записи, в таблице orders — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

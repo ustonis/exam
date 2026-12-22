@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 8
+
+-- Создание таблиц
+DROP TABLE IF EXISTS members CASCADE;
+DROP TABLE IF EXISTS sections CASCADE;
+
+CREATE TABLE sections (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE members (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    section_id INTEGER NOT NULL REFERENCES sections(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO sections (id, name) VALUES
+(1, 'Плавание'),
+(2, 'Бокс');
+
+INSERT INTO members (id, name, section_id) VALUES
+(1, 'Анна', 1),
+(2, 'Олег', 2),
+(3, 'Ирина', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.name, p.name AS sections_name
+FROM members AS c
+INNER JOIN sections AS p ON c.section_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице sections — 2 записи, в таблице members — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

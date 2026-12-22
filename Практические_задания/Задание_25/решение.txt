@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 25
+
+1. Создать таблицу:
+CREATE TABLE stock (
+    id INTEGER PRIMARY KEY,
+    item TEXT NOT NULL,
+    quantity INTEGER NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,item,quantity
+1,Кабель,0
+2,Мышь,8
+3,Монитор,2
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как stock.csv в текущей папке:
+
+\copy stock(id, item, quantity) FROM 'stock.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM stock
+WHERE quantity > 0
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM stock;

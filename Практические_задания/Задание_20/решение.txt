@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 20
+
+1. Создать таблицу:
+CREATE TABLE readings (
+    id INTEGER PRIMARY KEY,
+    sensor TEXT NOT NULL,
+    value INTEGER NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,sensor,value
+1,A,18
+2,B,25
+3,A,22
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как readings.csv в текущей папке:
+
+\copy readings(id, sensor, value) FROM 'readings.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM readings
+WHERE value > 20
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM readings;

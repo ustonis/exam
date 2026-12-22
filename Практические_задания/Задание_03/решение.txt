@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 3
+
+-- Создание таблиц
+DROP TABLE IF EXISTS students CASCADE;
+DROP TABLE IF EXISTS groups CASCADE;
+
+CREATE TABLE groups (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    group_id INTEGER NOT NULL REFERENCES groups(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO groups (id, name) VALUES
+(1, 'ИС-1'),
+(2, 'ИС-2');
+
+INSERT INTO students (id, name, group_id) VALUES
+(1, 'Иванов', 1),
+(2, 'Петров', 2),
+(3, 'Сидоров', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.name, p.name AS groups_name
+FROM students AS c
+INNER JOIN groups AS p ON c.group_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице groups — 2 записи, в таблице students — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

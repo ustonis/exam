@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 17
+
+1. Создать таблицу:
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    score INTEGER NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,name,score
+1,Иванов,5
+2,Петров,3
+3,Сидоров,4
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как students.csv в текущей папке:
+
+\copy students(id, name, score) FROM 'students.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM students
+WHERE score >= 4
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM students;

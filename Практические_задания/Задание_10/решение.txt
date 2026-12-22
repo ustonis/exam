@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 10
+
+-- Создание таблиц
+DROP TABLE IF EXISTS dishes CASCADE;
+DROP TABLE IF EXISTS menu_groups CASCADE;
+
+CREATE TABLE menu_groups (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE dishes (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    group_id INTEGER NOT NULL REFERENCES menu_groups(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO menu_groups (id, name) VALUES
+(1, 'Супы'),
+(2, 'Десерты');
+
+INSERT INTO dishes (id, name, group_id) VALUES
+(1, 'Борщ', 1),
+(2, 'Торт', 2),
+(3, 'Щи', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.name, p.name AS menu_groups_name
+FROM dishes AS c
+INNER JOIN menu_groups AS p ON c.group_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице menu_groups — 2 записи, в таблице dishes — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

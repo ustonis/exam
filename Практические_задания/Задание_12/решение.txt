@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 12
+
+-- Создание таблиц
+DROP TABLE IF EXISTS tours CASCADE;
+DROP TABLE IF EXISTS countries CASCADE;
+
+CREATE TABLE countries (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE tours (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    country_id INTEGER NOT NULL REFERENCES countries(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO countries (id, name) VALUES
+(1, 'Россия'),
+(2, 'Беларусь');
+
+INSERT INTO tours (id, name, country_id) VALUES
+(1, 'Тверь', 1),
+(2, 'Минск', 2),
+(3, 'Казань', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.name, p.name AS countries_name
+FROM tours AS c
+INNER JOIN countries AS p ON c.country_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице countries — 2 записи, в таблице tours — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

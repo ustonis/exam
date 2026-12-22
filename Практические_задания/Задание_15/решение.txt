@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 15
+
+-- Создание таблиц
+DROP TABLE IF EXISTS enrollments CASCADE;
+DROP TABLE IF EXISTS courses CASCADE;
+
+CREATE TABLE courses (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE enrollments (
+    id INTEGER PRIMARY KEY,
+    student TEXT NOT NULL,
+    course_id INTEGER NOT NULL REFERENCES courses(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO courses (id, name) VALUES
+(1, 'SQL'),
+(2, 'Python');
+
+INSERT INTO enrollments (id, student, course_id) VALUES
+(1, 'Алексей', 1),
+(2, 'Нина', 2),
+(3, 'Павел', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.student, p.name AS courses_name
+FROM enrollments AS c
+INNER JOIN courses AS p ON c.course_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице courses — 2 записи, в таблице enrollments — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.

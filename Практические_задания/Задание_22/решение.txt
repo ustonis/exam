@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 22
+
+1. Создать таблицу:
+CREATE TABLE sales (
+    id INTEGER PRIMARY KEY,
+    product TEXT NOT NULL,
+    quantity INTEGER NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,product,quantity
+1,Чай,2
+2,Кофе,5
+3,Сок,3
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как sales.csv в текущей папке:
+
+\copy sales(id, product, quantity) FROM 'sales.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM sales
+WHERE quantity >= 3
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM sales;

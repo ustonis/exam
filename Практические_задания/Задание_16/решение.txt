@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 16
+
+1. Создать таблицу:
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    price INTEGER NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,name,price
+1,Книга,350
+2,Ручка,50
+3,Тетрадь,120
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как products.csv в текущей папке:
+
+\copy products(id, name, price) FROM 'products.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM products
+WHERE price > 100
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM products;

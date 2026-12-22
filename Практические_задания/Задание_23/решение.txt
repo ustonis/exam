@@ -1,0 +1,31 @@
+РЕШЕНИЕ ЗАДАНИЯ 23
+
+1. Создать таблицу:
+CREATE TABLE visits (
+    id INTEGER PRIMARY KEY,
+    visitor TEXT NOT NULL,
+    visit_date DATE NOT NULL
+);
+
+2. Сохранить приведённые ниже данные в отдельный CSV-файл в кодировке UTF-8.
+Содержимое CSV:
+id,visitor,visit_date
+1,Анна,2026-10-01
+2,Олег,2026-10-02
+3,Ирина,2026-10-03
+
+3. Импортировать CSV через pgAdmin (Import/Export, Format CSV, Header Yes)
+или через psql командой \copy. Перед импортом убедиться, что CSV сохранён
+как visits.csv в текущей папке:
+
+\copy visits(id, visitor, visit_date) FROM 'visits.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+
+4. Выполнить контрольный запрос:
+SELECT * FROM visits
+WHERE visit_date >= DATE '2026-10-02'
+ORDER BY id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+Импортировано 3 записи; контрольная выборка содержит 2 строки.
+Проверка количества:
+SELECT COUNT(*) AS total_rows FROM visits;

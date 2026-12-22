@@ -1,0 +1,36 @@
+РЕШЕНИЕ ЗАДАНИЯ 2
+
+-- Создание таблиц
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS categories CASCADE;
+
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    category_id INTEGER NOT NULL REFERENCES categories(id)
+);
+
+-- Добавление исходных данных
+INSERT INTO categories (id, name) VALUES
+(1, 'Одежда'),
+(2, 'Обувь');
+
+INSERT INTO products (id, name, category_id) VALUES
+(1, 'Куртка', 1),
+(2, 'Кеды', 2),
+(3, 'Рубашка', 1);
+
+-- Контрольный запрос: вывод данных из двух связанных таблиц
+SELECT c.id, c.name, p.name AS categories_name
+FROM products AS c
+INNER JOIN categories AS p ON c.category_id = p.id
+ORDER BY c.id;
+
+ОЖИДАЕМЫЙ РЕЗУЛЬТАТ:
+В таблице categories — 2 записи, в таблице products — 3 записи.
+Запрос INNER JOIN возвращает 3 строки с соответствующими связями.
